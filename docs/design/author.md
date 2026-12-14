@@ -175,7 +175,7 @@ A librarian needs to correct an author's name or details after the record was fi
 
 A librarian or an administrator can replace the saved details of one author. The updated author can still be found later.
 
-### `PUT /api/v1/authors`
+### `PUT /api/v1/authors/{id}`
 
 - `200` Author Updated
 - `400` Validation Failed
