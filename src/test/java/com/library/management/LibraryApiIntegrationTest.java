@@ -18,9 +18,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -336,6 +336,88 @@ class LibraryApiIntegrationTest extends MongoTestcontainersConfig {
   void shouldReturn401WithoutAuthenticationWhenSearchForAuthorsNamewithoutToken() throws Exception {
     mockMvc.perform(get("/api/v1/authors"))
         .andExpect(status().isUnauthorized());
+  }
+
+  @Test
+  void updateAuthorDetails() throws Exception {
+    String adminToken = login("admin@library.local", "ChangeMe123!");
+
+    mockMvc.perform(put("/api/v1/authors/{id}", authorId)
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken)
+        .contentType(MediaType.APPLICATION_JSON)
+        .content("""
+            {
+              "name": "not-a-name",
+              "biography": "short this book is about my childhood story",
+               "yearOfBirth":2005,
+              "nationality":"Italian"
+            }
+              """))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.name").value("not-a-name"))
+        .andExpect(jsonPath("$.biography").value("short this book is about my childhood story"))
+        .andExpect(jsonPath("$.yearOfBirth").value(2005));
+
+    assertThat(authorRepository.findById(authorId).orElseThrow().getName()).isEqualTo("not-a-name");
+  }
+
+  @Test
+  void updateAuthorRequiresAuthentication() throws Exception {
+    mockMvc.perform(put("/api/v1/authors/{id}", authorId)
+        .contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isUnauthorized());
+  }
+
+  @Test
+  void updateAuthorForbidsMemberRole() throws Exception {
+    String memberToken = login("member@library.local", "MemberPass1");
+    mockMvc.perform(put("/api/v1/authors/{id}", authorId)
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + memberToken)
+        .contentType(MediaType.APPLICATION_JSON)
+        .content("""
+            {
+              "name": "not-a-name",
+              "biography": "short this book is about my childhood story",
+               "yearOfBirth":2024,
+              "nationality":"Italian"
+            }
+            """))
+        .andExpect(status().isForbidden());
+  }
+
+  @Test
+  void updateAuthorRequiresAllowLibrarian() throws Exception {
+    String librarianToken = login("librarian@library.local", "ChangeMe1234!");
+    mockMvc.perform(put("/api/v1/authors/{id}", authorId)
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + librarianToken)
+        .contentType(MediaType.APPLICATION_JSON)
+        .content("""
+            {
+              "name": "not-a-name",
+              "biography": "short this book is about my childhood story",
+               "yearOfBirth":2024,
+              "nationality":"Italian"
+            }
+            """))
+        .andExpect(status().isOk());
+  }
+
+  @Test
+  void updateAuthorRequiresAllowAdmin() throws Exception {
+    String adminToken = login("admin@library.local", "ChangeMe123!");
+
+    mockMvc.perform(put("/api/v1/authors/{id}", authorId)
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken)
+        .contentType(MediaType.APPLICATION_JSON)
+        .content("""
+            {
+              "name": "not-a-name",
+              "biography": "short this book is about my childhood story",
+               "yearOfBirth":2024,
+              "nationality":"Italian"
+            }
+            """))
+        .andExpect(status().isOk());
   }
 
   @Test

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -87,6 +88,21 @@ public class AuthorController {
     @ApiResponse(responseCode = "403", description = "Unauthorized Access", content = @Content)
     public String deleteAuthor(@PathVariable String id) {
         return authorService.remove(id);
+    }
+
+    @PutMapping(value = "/authors/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
+    @Operation(summary = "Update an Author Details", description = "Fully replaces mutable Author fields. Requires ADMIN or LIBRARIAN role.")
+    @ApiResponse(responseCode = "200", description = "Author updated", content = @Content(schema = @Schema(implementation = AuthorResponse.class)))
+    @ApiResponse(responseCode = "400", description = "Validation failed", content = @Content)
+    @ApiResponse(responseCode = "401", description = "Missing or invalid token", content = @Content)
+    @ApiResponse(responseCode = "403", description = "Insufficient role", content = @Content)
+    @ApiResponse(responseCode = "404", description = "Author not found", content = @Content)
+    @ApiResponse(responseCode = "409", description = "Author Name conflict", content = @Content)
+    public AuthorResponse updateAuthor(@Valid @RequestBody RegisterAuthorRequest request,
+            @PathVariable("id") String id) {
+
+        return authorService.updateAuthor(request, id);
     }
 
 }
