@@ -1,6 +1,5 @@
 package com.library.management.author.service;
 
-
 import java.util.Locale;
 
 import org.springframework.data.domain.Page;
@@ -67,7 +66,7 @@ public class AuthorService {
 
         return authorRepository.findByNameContainingIgnoreCaseOrderByName(name, page).map(authorMapper::toResponse);
 
-    }   
+    }
 
     public String remove(String authorId) {
         AuthorDocument doc = authorRepository.findById(authorId)
@@ -80,10 +79,28 @@ public class AuthorService {
         }
 
         authorRepository.deleteById(authorId);
-        
+
         return "Author with ID " + authorId + " deleted successfully!";
     }
 
-    
+    public AuthorResponse updateAuthor(RegisterAuthorRequest request, String authorId) {
+        AuthorDocument author = authorRepository.findById(authorId)
+                .orElseThrow(() -> new ResourceNotFoundException("Author not found: " + authorId));
+
+        String normalizedName = normalizeName(request.name());
+
+        if (authorRepository.existsByNameIgnoreCase(normalizedName)) {
+            throw new ConflictException("Author Name Already Taken ");
+        }
+
+        author.setName(normalizedName);
+        author.setBiography(request.biography());
+        author.setYearOfBirth(request.yearOfBirth());
+        author.setNationality(request.nationality());
+
+        AuthorDocument saved = authorRepository.save(author);
+        return authorMapper.toResponse(saved);
+
+    }
 
 }

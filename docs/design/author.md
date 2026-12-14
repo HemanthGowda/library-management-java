@@ -164,3 +164,32 @@ curl -s -X PATCH http://localhost:8080/api/v1/books/{id} \
   -H 'Content-Type: application/json' \
   -d '{"authorName":"alexa"}'
 ```
+
+# Update an author
+
+## Who this is for
+
+A librarian needs to correct an author's name or details after the record was first saved.
+
+## Requirement
+
+A librarian or an administrator can replace the saved details of one author. The updated author can still be found later.
+
+### `PUT /api/v1/authors`
+
+- `200` Author Updated
+- `400` Validation Failed
+- `401` Missing or Invalid Token
+- `403` Unauthorized Role
+- `404` Author Not Found 
+- `409` AuthorName Conflict
+
+### Example requests
+
+Update:
+
+```bash
+curl -s -X PUT http://localhost:8080/api/v1/authors{id} \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"alexa","biography":"This Book tells the story of my life","yearOfBirth":2005,"nationality":"Italian"}'
+```
