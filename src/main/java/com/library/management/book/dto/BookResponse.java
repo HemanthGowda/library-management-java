@@ -6,7 +6,6 @@ public record BookResponse(
                 String id,
                 String title,
                 String authorName,
-                String authorId,
                 String isbn,
                 String description,
                 Integer publicationYear,

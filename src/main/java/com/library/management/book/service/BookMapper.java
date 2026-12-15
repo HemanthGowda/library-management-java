@@ -13,8 +13,6 @@ public class BookMapper {
                 document.getId(),
                 document.getTitle(),
                 document.getAuthorName(),
-                document.getAuthorId(),
-                
                 document.getIsbn(),
                 document.getDescription(),
                 document.getPublicationYear(),

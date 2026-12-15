@@ -11,8 +11,6 @@ public interface BookRepository extends MongoRepository<BookDocument, String> {
 
     Optional<BookDocument> findByIsbn(String isbn);
     
-   // Optional<BookDocument> findByAuthorNameIgnoreCase(String authorName);
-
     boolean existsByIsbnAndIdNot(String isbn, String id);
 
     boolean existsByAuthorNameIgnoreCase(String authorName);

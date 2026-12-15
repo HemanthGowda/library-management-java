@@ -65,11 +65,11 @@ public class V002SeedDataChangelog {
 
     private void seedBooks(MongoTemplate mongoTemplate) {
         List<BookDocument> samples = List.of(
-                book("Effective Java", "Joshua Bloch", "9780134685991","9780134aa85991",
+                book("Effective Java", "Joshua Bloch", "9780134685991",
                         "Best practices for the Java platform.", 2018, 5, 5),
-                book("Head First Design Patterns", "Eric Freeman", "9780596009205","9780134bb85991",
+                book("Head First Design Patterns", "Eric Freeman", "9780596009205",
                         "A brain-friendly guide to design patterns.", 2004, 3, 3),
-                book("Designing Data-Intensive Applications", "Martin Kleppmann", "9781492078005","9780134ca85991",
+                book("Designing Data-Intensive Applications", "Martin Kleppmann", "9781492078005",
                         "The big ideas behind reliable, scalable data systems.", 2017, 4, 4)
         );
 
@@ -84,7 +84,7 @@ public class V002SeedDataChangelog {
     private BookDocument book(
             String title,
             String authorName,
-            String authorId,
+        
             String isbn,
             String description,
             int year,
@@ -95,7 +95,7 @@ public class V002SeedDataChangelog {
         BookDocument document = new BookDocument();
         document.setTitle(title);
         document.setAuthorName(authorName);
-        document.setAuthorID(authorId);
+      
         document.setIsbn(isbn);
         document.setDescription(description);
         document.setPublicationYear(year);
