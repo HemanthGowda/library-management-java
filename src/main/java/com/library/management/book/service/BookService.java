@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 
 import com.library.management.author.repository.AuthorRepository;
 import com.library.management.book.dto.BookResponse;
-import com.library.management.book.dto.TieBooksToAuthorsRequest;
 import com.library.management.book.dto.UpdateBookRequest;
 import com.library.management.book.model.BookDocument;
 import com.library.management.book.repository.BookRepository;
@@ -57,21 +56,7 @@ public class BookService {
         return isbn.replace("-", "").trim().toUpperCase();
     }
 
-    public String tieBooksToAuthors(String bookId, TieBooksToAuthorsRequest request) {
-        BookDocument book = bookRepository.findById(bookId)
-                .orElseThrow(() -> new ResourceNotFoundException("Book not found: " + bookId));
-
-        String normalizedName = normalizeName(request.authorName());
-
-        if (authorRepository.existsByNameIgnoreCase(normalizedName) == false) {
-            throw new ResourceNotFoundException("AuthorName not found: " + normalizedName);
-
-        }
-        book.setAuthorName(request.authorName().trim());
-
-        bookRepository.save(book);
-        return "Book with ID " + bookId + " authorName " + normalizedName;
-    }
+    
 
     private String normalizeName(String name) {
         return name.trim().toLowerCase(Locale.ROOT);
@@ -93,5 +78,13 @@ public class BookService {
         BookDocument saved = bookRepository.save(book);
         return bookMapper.toResponse(saved);
 
+    }
+
+    public BookResponse viewBookDetails(String id) {
+
+        BookDocument book = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found: " + id));
+
+        return bookMapper.toResponse(book);
     }
 }

@@ -18,7 +18,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -393,7 +392,7 @@ class LibraryApiIntegrationTest extends MongoTestcontainersConfig {
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
             {
-              "name": "not-a-name",
+              "name": "notname",
               "biography": "short this book is about my childhood story",
                "yearOfBirth":2024,
               "nationality":"Italian"
@@ -411,7 +410,7 @@ class LibraryApiIntegrationTest extends MongoTestcontainersConfig {
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
             {
-              "name": "not-a-name",
+              "name": "not-aa-name",
               "biography": "short this book is about my childhood story",
                "yearOfBirth":2024,
               "nationality":"Italian"
@@ -444,46 +443,6 @@ class LibraryApiIntegrationTest extends MongoTestcontainersConfig {
         .header(HttpHeaders.AUTHORIZATION, "Bearer " + librarianToken)
         .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk());
-  }
-
-  @Test
-  void tieBooksToAuthorsAllowLibrarian() throws Exception {
-    String librarianToken = login("librarian@library.local", "ChangeMe1234!");
-
-    mockMvc.perform(patch("/api/v1/books/{id}", bookId)
-        .header(HttpHeaders.AUTHORIZATION, "Bearer " + librarianToken)
-
-        .contentType(MediaType.APPLICATION_JSON)
-        .content("""
-            {
-              "authorName": "alexa"
-
-            }
-            """))
-        .andExpect(status().isOk());
-
-  }
-
-  @Test
-  void tieBooksToAuthorsAllowAdminRole() throws Exception {
-    String adminToken = login("admin@library.local", "ChangeMe123!");
-
-    mockMvc.perform(patch("/api/v1/books/{id}", bookId)
-        .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken)
-        .contentType(MediaType.APPLICATION_JSON)
-        .content("""
-            {
-              "authorName": "alexa"
-
-            }
-            """))
-        .andExpect(status().isOk());
-  }
-
-  @Test
-  void tieBooksToAuthorsRequiresAuthrntication() throws Exception {
-    mockMvc.perform(patch("/api/v1/books/{id}", bookId))
-        .andExpect(status().isUnauthorized());
   }
 
   @Test

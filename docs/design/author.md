@@ -144,27 +144,7 @@ Readers and librarians need a book to name a real author from the catalog, so a 
 
 A book names an author the catalog already knows. When that author's name changes, every book that names them shows the new name. Books already in the catalog remain readable.
 
-### `PATCH /api/v1/books/{id}`
-
-Returns bookID with updated AuthorName
-
-- `200` Book updated with AuthorName in the catalog
-- `400` Validation failed
-- `401` Missing or invalid token
-- `403` Insufficient role
-- `404` Book not found
-- `409` AuthorName not found
-
-### Example requests
-
-TieBooksToAuthors:
-
-```bash
-curl -s -X PATCH http://localhost:8080/api/v1/books/{id} \
-  -H 'Content-Type: application/json' \
-  -d '{"authorName":"alexa"}'
-```
-
+-------------------------------------------------
 # Update an author
 
 ## Who this is for
@@ -174,6 +154,16 @@ A librarian needs to correct an author's name or details after the record was fi
 ## Requirement
 
 A librarian or an administrator can replace the saved details of one author. The updated author can still be found later.
+
+## Information
+
+The same information as adding an author: name (required), biography, year of birth, and nationality.
+
+## Who may do this
+
+- Librarian and administrator: yes 
+- Member: no
+- Anyone who is not signed in: no
 
 ### `PUT /api/v1/authors/{id}`
 
