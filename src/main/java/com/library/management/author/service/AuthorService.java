@@ -1,5 +1,6 @@
 package com.library.management.author.service;
 
+import java.util.List;
 import java.util.Locale;
 
 import org.springframework.data.domain.Page;
@@ -10,6 +11,7 @@ import com.library.management.author.dto.AuthorResponse;
 import com.library.management.author.dto.RegisterAuthorRequest;
 import com.library.management.author.model.AuthorDocument;
 import com.library.management.author.repository.AuthorRepository;
+import com.library.management.book.model.BookDocument;
 import com.library.management.book.repository.BookRepository;
 import com.library.management.exception.ConflictException;
 import com.library.management.exception.ResourceNotFoundException;
@@ -86,11 +88,11 @@ public class AuthorService {
     public AuthorResponse updateAuthor(RegisterAuthorRequest request, String authorId) {
         AuthorDocument author = authorRepository.findById(authorId)
                 .orElseThrow(() -> new ResourceNotFoundException("Author not found: " + authorId));
-                
 
+        String oldName = author.getName();
         String normalizedName = normalizeName(request.name());
 
-        if (authorRepository.existsByNameIgnoreCase(normalizedName)) {
+        if (authorRepository.existsByNameIgnoreCaseAndIdNot(normalizedName, authorId)) {
             throw new ConflictException("Author Name Already Taken ");
         }
 
@@ -100,8 +102,16 @@ public class AuthorService {
         author.setNationality(request.nationality());
 
         AuthorDocument saved = authorRepository.save(author);
-        return authorMapper.toResponse(saved);
+        if (oldName != normalizedName) {
+            List<BookDocument> bookList = bookRepository.findByAuthorNameIgnoreCase(oldName);
 
+            for (BookDocument book : bookList) {
+                book.setAuthorName(saved.getName());
+            }
+            bookRepository.saveAll(bookList);
+        }
+        return authorMapper.toResponse(saved);
     }
+    
 
 }
