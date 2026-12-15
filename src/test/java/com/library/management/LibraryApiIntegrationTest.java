@@ -445,8 +445,6 @@ class LibraryApiIntegrationTest extends MongoTestcontainersConfig {
         .andExpect(status().isOk());
   }
 
-  
-
   @Test
   void loginRejectsBadPassword() throws Exception {
     mockMvc.perform(post("/api/v1/auth/login")

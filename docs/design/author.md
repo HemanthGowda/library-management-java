@@ -145,6 +145,25 @@ Readers and librarians need a book to name a real author from the catalog, so a 
 A book names an author the catalog already knows. When that author's name changes, every book that names them shows the new name. Books already in the catalog remain readable.
 
 -------------------------------------------------
+# Update an author
+
+## Who this is for
+
+A librarian needs to correct an author's name or details after the record was first saved.
+
+## Requirement
+
+A librarian or an administrator can replace the saved details of one author. The updated author can still be found later.
+
+## Information
+
+The same information as adding an author: name (required), biography, year of birth, and nationality.
+
+## Who may do this
+
+- Librarian and administrator: yes 
+- Member: no
+- Anyone who is not signed in: no
 
 ### `PUT /api/v1/authors/{id}`
 

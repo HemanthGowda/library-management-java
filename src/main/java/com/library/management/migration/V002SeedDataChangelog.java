@@ -25,8 +25,7 @@ public class V002SeedDataChangelog {
     public void execution(
             MongoTemplate mongoTemplate,
             PasswordEncoder passwordEncoder,
-            SeedProperties seedProperties
-    ) {
+            SeedProperties seedProperties) {
         seedAdmin(mongoTemplate, passwordEncoder, seedProperties);
         seedBooks(mongoTemplate);
     }
@@ -37,15 +36,13 @@ public class V002SeedDataChangelog {
         mongoTemplate.remove(Query.query(Criteria.where("isbn").in(
                 "9780134685991",
                 "9780596009205",
-                "9781492078005"
-        )), BookDocument.class);
+                "9781492078005")), BookDocument.class);
     }
 
     private void seedAdmin(
             MongoTemplate mongoTemplate,
             PasswordEncoder passwordEncoder,
-            SeedProperties seedProperties
-    ) {
+            SeedProperties seedProperties) {
         Query existingAdmin = Query.query(Criteria.where("email").is(seedProperties.adminEmail().toLowerCase()));
         if (mongoTemplate.exists(existingAdmin, UserDocument.class)) {
             return;
@@ -70,8 +67,7 @@ public class V002SeedDataChangelog {
                 book("Head First Design Patterns", "Eric Freeman", "9780596009205",
                         "A brain-friendly guide to design patterns.", 2004, 3, 3),
                 book("Designing Data-Intensive Applications", "Martin Kleppmann", "9781492078005",
-                        "The big ideas behind reliable, scalable data systems.", 2017, 4, 4)
-        );
+                        "The big ideas behind reliable, scalable data systems.", 2017, 4, 4));
 
         for (BookDocument sample : samples) {
             Query byIsbn = Query.query(Criteria.where("isbn").is(sample.getIsbn()));
@@ -84,18 +80,16 @@ public class V002SeedDataChangelog {
     private BookDocument book(
             String title,
             String authorName,
-        
             String isbn,
             String description,
             int year,
             int totalCopies,
-            int availableCopies
-    ) {
+            int availableCopies) {
         Instant now = Instant.now();
         BookDocument document = new BookDocument();
         document.setTitle(title);
         document.setAuthorName(authorName);
-      
+
         document.setIsbn(isbn);
         document.setDescription(description);
         document.setPublicationYear(year);
