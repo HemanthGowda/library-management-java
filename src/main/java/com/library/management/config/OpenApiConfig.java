@@ -33,7 +33,7 @@ public class OpenApiConfig {
                                                                 -DELETE /api/v1/authors/{id} -delete author (ADMIN,LIBRARIAN)
                                                                 -PATCH /api/v1/books/{id} — secured book authorName update (ADMIN, LIBRARIAN)
                                                                 -PUT /api/v1/authors/{id} - update registered author details(ADMIN,LIBRARIAN)
-
+                                                                -POST /api/v1/books -secured book registration(ADMIN,LIBRARIAN)
                                                                 The Author resource is intentionally left unimplemented for interns.
                                                                 """)
                                                 .version("0.1.0")

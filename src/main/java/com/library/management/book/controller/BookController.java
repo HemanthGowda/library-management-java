@@ -47,7 +47,7 @@ public class BookController {
     @ApiResponse(responseCode = "409", description = "ISBN conflict", content = @Content)
     public BookResponse update(@PathVariable("id") String id, @Valid @RequestBody UpdateBookRequest request) {
         return bookService.update(id, request);
-    }    
+    }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
@@ -72,6 +72,5 @@ public class BookController {
 
         return bookService.viewBookDetails(id);
     }
-
 
 }
