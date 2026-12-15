@@ -61,7 +61,7 @@ public class BookController {
         return bookService.register(request);
     }
 
-      @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 
     @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN','MEMBER')")
     @Operation(summary = "Display Author profile", description = "Public endpoint that display AUTHOR account. AuthorName ID is used to fetch details.")

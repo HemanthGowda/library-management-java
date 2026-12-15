@@ -54,9 +54,7 @@ public class BookService {
 
     private String normalizeIsbn(String isbn) {
         return isbn.replace("-", "").trim().toUpperCase();
-    }
-
-    
+    }    
 
     private String normalizeName(String name) {
         return name.trim().toLowerCase(Locale.ROOT);

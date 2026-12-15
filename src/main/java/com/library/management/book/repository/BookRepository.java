@@ -9,11 +9,9 @@ import com.library.management.book.model.BookDocument;
 
 public interface BookRepository extends MongoRepository<BookDocument, String> {
 
-    Optional<BookDocument> findByIsbn(String isbn);
-    
+    Optional<BookDocument> findByIsbn(String isbn);    
     boolean existsByIsbnAndIdNot(String isbn, String id);
-
+    boolean existsByIsbn(String isbn);
     boolean existsByAuthorNameIgnoreCase(String authorName);
-
     List<BookDocument> findByAuthorNameIgnoreCase(String authorName);
 }
