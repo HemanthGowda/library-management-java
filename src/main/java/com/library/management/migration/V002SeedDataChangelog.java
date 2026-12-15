@@ -1,20 +1,22 @@
 package com.library.management.migration;
 
-import com.library.management.book.model.BookDocument;
-import com.library.management.config.SeedProperties;
-import com.library.management.user.model.Role;
-import com.library.management.user.model.UserDocument;
-import io.mongock.api.annotations.ChangeUnit;
-import io.mongock.api.annotations.Execution;
-import io.mongock.api.annotations.RollbackExecution;
+import java.time.Instant;
+import java.util.List;
+import java.util.Set;
+
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.time.Instant;
-import java.util.List;
-import java.util.Set;
+import com.library.management.book.model.BookDocument;
+import com.library.management.config.SeedProperties;
+import com.library.management.user.model.Role;
+import com.library.management.user.model.UserDocument;
+
+import io.mongock.api.annotations.ChangeUnit;
+import io.mongock.api.annotations.Execution;
+import io.mongock.api.annotations.RollbackExecution;
 
 @ChangeUnit(id = "v002-seed-admin-and-books", order = "002", author = "library-starter")
 public class V002SeedDataChangelog {
@@ -63,11 +65,11 @@ public class V002SeedDataChangelog {
 
     private void seedBooks(MongoTemplate mongoTemplate) {
         List<BookDocument> samples = List.of(
-                book("Effective Java", "Joshua Bloch", "9780134685991",
+                book("Effective Java", "Joshua Bloch", "9780134685991","9780134aa85991",
                         "Best practices for the Java platform.", 2018, 5, 5),
-                book("Head First Design Patterns", "Eric Freeman", "9780596009205",
+                book("Head First Design Patterns", "Eric Freeman", "9780596009205","9780134bb85991",
                         "A brain-friendly guide to design patterns.", 2004, 3, 3),
-                book("Designing Data-Intensive Applications", "Martin Kleppmann", "9781492078005",
+                book("Designing Data-Intensive Applications", "Martin Kleppmann", "9781492078005","9780134ca85991",
                         "The big ideas behind reliable, scalable data systems.", 2017, 4, 4)
         );
 
@@ -82,6 +84,7 @@ public class V002SeedDataChangelog {
     private BookDocument book(
             String title,
             String authorName,
+            String authorId,
             String isbn,
             String description,
             int year,
@@ -92,6 +95,7 @@ public class V002SeedDataChangelog {
         BookDocument document = new BookDocument();
         document.setTitle(title);
         document.setAuthorName(authorName);
+        document.setAuthorID(authorId);
         document.setIsbn(isbn);
         document.setDescription(description);
         document.setPublicationYear(year);

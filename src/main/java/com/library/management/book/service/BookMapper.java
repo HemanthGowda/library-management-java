@@ -1,8 +1,9 @@
 package com.library.management.book.service;
 
+import org.springframework.stereotype.Component;
+
 import com.library.management.book.dto.BookResponse;
 import com.library.management.book.model.BookDocument;
-import org.springframework.stereotype.Component;
 
 @Component
 public class BookMapper {
@@ -12,6 +13,8 @@ public class BookMapper {
                 document.getId(),
                 document.getTitle(),
                 document.getAuthorName(),
+                document.getAuthorId(),
+                
                 document.getIsbn(),
                 document.getDescription(),
                 document.getPublicationYear(),

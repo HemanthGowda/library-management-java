@@ -86,6 +86,7 @@ public class AuthorService {
     public AuthorResponse updateAuthor(RegisterAuthorRequest request, String authorId) {
         AuthorDocument author = authorRepository.findById(authorId)
                 .orElseThrow(() -> new ResourceNotFoundException("Author not found: " + authorId));
+                
 
         String normalizedName = normalizeName(request.name());
 
