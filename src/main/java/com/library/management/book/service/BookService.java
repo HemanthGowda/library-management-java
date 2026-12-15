@@ -79,4 +79,12 @@ public class BookService {
         return bookMapper.toResponse(saved);
 
     }
+
+    public BookResponse viewBookDetails(String id) {
+
+        BookDocument book = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found: " + id));
+
+        return bookMapper.toResponse(book);
+    }
 }

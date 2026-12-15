@@ -3,6 +3,7 @@ package com.library.management.book.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -46,9 +47,7 @@ public class BookController {
     @ApiResponse(responseCode = "409", description = "ISBN conflict", content = @Content)
     public BookResponse update(@PathVariable("id") String id, @Valid @RequestBody UpdateBookRequest request) {
         return bookService.update(id, request);
-    }
-
-    
+    }    
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
@@ -60,6 +59,19 @@ public class BookController {
     public BookResponse register(@Valid @RequestBody UpdateBookRequest request) {
 
         return bookService.register(request);
-
     }
+
+      @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN','MEMBER')")
+    @Operation(summary = "Display Author profile", description = "Public endpoint that display AUTHOR account. AuthorName ID is used to fetch details.")
+    @ApiResponse(responseCode = "200", description = "Book Found and Displayed", content = @Content(schema = @Schema(implementation = BookResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Book was not found", content = @Content)
+    @ApiResponse(responseCode = "403", description = "Unauthorized Access", content = @Content)
+    public BookResponse viewBook(@PathVariable String id) {
+
+        return bookService.viewBookDetails(id);
+    }
+
+
 }

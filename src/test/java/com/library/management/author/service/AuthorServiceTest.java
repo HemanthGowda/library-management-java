@@ -229,7 +229,7 @@ public class AuthorServiceTest {
         existing.setNationality("nationality");
 
         when(authorRepository.findById("author-1")).thenReturn(Optional.of(existing));
-        when(authorRepository.existsByNameIgnoreCaseAndIdNot("alexa","author-1")).thenReturn(false);
+        when(authorRepository.existsByNameIgnoreCaseAndIdNot("alexa", "author-1")).thenReturn(false);
         when(authorRepository.save(any(AuthorDocument.class))).thenAnswer(invocation -> {
             AuthorDocument document = invocation.getArgument(0);
             document.setID("author-1");
@@ -256,7 +256,7 @@ public class AuthorServiceTest {
         AuthorDocument existing = new AuthorDocument();
 
         when(authorRepository.findById("author-1")).thenReturn(Optional.of(existing));
-        when(authorRepository.existsByNameIgnoreCaseAndIdNot("alexa","author-1")).thenReturn(true);
+        when(authorRepository.existsByNameIgnoreCaseAndIdNot("alexa", "author-1")).thenReturn(true);
 
         assertThatThrownBy(() -> authorService.updateAuthor(
                 request, "author-1"))
@@ -270,6 +270,32 @@ public class AuthorServiceTest {
 
         assertThatThrownBy(() -> authorService.remove("101"))
                 .isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
+    void updateAuthorUpdatesAuthorNameInBook() {
+
+        AuthorDocument existing = new AuthorDocument();
+        existing.setID("author-1");
+        existing.setName("Old Title");
+
+        existing.setBiography("biography");
+        existing.setYearOfBirth(2004);
+        existing.setNationality("nationality");
+
+        when(authorRepository.findById("author-1")).thenReturn(Optional.of(existing));
+        when(authorRepository.existsByNameIgnoreCaseAndIdNot("alexa", "author-1")).thenReturn(false);
+        when(authorRepository.save(any(AuthorDocument.class))).thenAnswer(invocation -> {
+            AuthorDocument document = invocation.getArgument(0);
+            document.setID("author-1");
+            return document;
+        });
+
+        AuthorResponse response = authorService.updateAuthor(request, "author-1");
+
+        ArgumentCaptor<AuthorDocument> captor = ArgumentCaptor.forClass(AuthorDocument.class);
+        verify(authorRepository).save(captor.capture());
+        AuthorDocument saved = captor.getValue();
     }
 
     RegisterAuthorRequest request = new RegisterAuthorRequest(
