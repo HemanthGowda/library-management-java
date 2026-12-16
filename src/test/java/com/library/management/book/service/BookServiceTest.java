@@ -145,6 +145,14 @@ class BookServiceTest {
             document.setId("book-1");
             return document;
         });
+        UpdateBookRequest request = new UpdateBookRequest(
+                "Title",
+                "Alexa",
+                "9780596009205",
+                "Desc",
+                2020,
+                5,
+                4);
 
         BookResponse response = bookService.register(request);
 
@@ -192,6 +200,51 @@ class BookServiceTest {
         when(authorRepository.existsByNameIgnoreCase("author")).thenReturn(false);
 
         assertThatThrownBy(() -> bookService.register(sampleRequest()))
+                .isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
+    void viewBookProfile() {
+        UpdateBookRequest request = new UpdateBookRequest(
+                "Title",
+                "Alexa",
+                "9780596009205",
+                "Desc",
+                2020,
+                5,
+                4);
+        when(authorRepository.existsByNameIgnoreCase("alexa")).thenReturn(true);
+
+        when(bookRepository.existsByIsbn("9780596009205")).thenReturn(false);
+        when(bookRepository.save(any(BookDocument.class))).thenAnswer(invocation -> {
+            BookDocument document = invocation.getArgument(0);
+            document.setId("book-1");
+            return document;
+
+        });
+
+        bookService.register(request);
+
+        ArgumentCaptor<BookDocument> captor = ArgumentCaptor.forClass(BookDocument.class);
+        verify(bookRepository).save(captor.capture());
+        BookDocument saved = captor.getValue();
+
+        when(bookRepository.findById("book-1")).thenReturn(Optional.of(saved));
+        BookResponse response = bookService.viewBookDetails("book-1");
+
+        assertThat(response.title()).isEqualTo("Title");
+        assertThat(response.authorName()).isEqualTo("Alexa");
+        assertThat(response.isbn()).isEqualTo("9780596009205");
+        assertThat(response.totalCopies()).isEqualTo(5);
+        assertThat(response.availableCopies()).isEqualTo(4);
+
+    }
+
+    @Test
+    void displayFailsWhenBookNotFound() {
+        when(bookRepository.findById("missing")).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> bookService.viewBookDetails("missing"))
                 .isInstanceOf(ResourceNotFoundException.class);
     }
 

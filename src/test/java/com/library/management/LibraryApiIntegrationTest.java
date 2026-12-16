@@ -352,6 +352,43 @@ class LibraryApiIntegrationTest extends MongoTestcontainersConfig {
   }
 
   @Test
+  void viewBookRequiresAuthentication() throws Exception {
+    mockMvc.perform(get("/api/v1/books/{id}", bookId)
+        .contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isUnauthorized());
+  }
+
+  @Test
+  void viewBookAllowMemberRole() throws Exception {
+    String memberToken = login("member@library.local", "MemberPass1");
+
+    mockMvc.perform(get("/api/v1/books/{id}", bookId)
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + memberToken)
+        .contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isOk());
+  }
+
+  @Test
+  void viewBookAllowAdminRole() throws Exception {
+    String adminToken = login("admin@library.local", "ChangeMe123!");
+
+    mockMvc.perform(get("/api/v1/books/{id}", bookId)
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken)
+        .contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isOk());
+  }
+
+  @Test
+  void viewBookAllowLibrarianRole() throws Exception {
+    String librarianToken = login("librarian@library.local", "ChangeMe1234!");
+
+    mockMvc.perform(get("/api/v1/books/{id}", bookId)
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + librarianToken)
+        .contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isOk());
+  }
+
+  @Test
   void updateBookRequiresAuthentication() throws Exception {
     mockMvc.perform(put("/api/v1/books/{id}", bookId)
         .contentType(MediaType.APPLICATION_JSON)
