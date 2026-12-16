@@ -242,7 +242,7 @@ class BookServiceTest {
 
     @Test
     void displayFailsWhenBookNotFound() {
-        when(bookRepository.findById("missing")).thenReturn(Optional.empty());
+        when(bookRepository.findById("missing book")).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> bookService.viewBookDetails("missing"))
                 .isInstanceOf(ResourceNotFoundException.class);
