@@ -1,8 +1,9 @@
 package com.library.management.book.service;
 
+import org.springframework.stereotype.Component;
+
 import com.library.management.book.dto.BookResponse;
 import com.library.management.book.model.BookDocument;
-import org.springframework.stereotype.Component;
 
 @Component
 public class BookMapper {
@@ -18,7 +19,6 @@ public class BookMapper {
                 document.getTotalCopies(),
                 document.getAvailableCopies(),
                 document.getCreatedAt(),
-                document.getUpdatedAt()
-        );
+                document.getUpdatedAt());
     }
 }

@@ -1,12 +1,12 @@
 package com.library.management.book.model;
 
+import java.time.Instant;
+
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
-
-import java.time.Instant;
 
 @Document(collection = "books")
 public class BookDocument {
@@ -17,6 +17,9 @@ public class BookDocument {
     private String title;
 
     private String authorName;
+
+    @Indexed
+    private String authorId;
 
     @Indexed(unique = true)
     private String isbn;
@@ -113,5 +116,13 @@ public class BookDocument {
 
     public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public void setAuthorID(String authorID){
+        this.authorId=authorId;
+    }
+
+    public String getAuthorId(){
+        return this.authorId;
     }
 }

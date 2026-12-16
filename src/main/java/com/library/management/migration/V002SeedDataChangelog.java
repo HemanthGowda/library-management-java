@@ -1,20 +1,22 @@
 package com.library.management.migration;
 
-import com.library.management.book.model.BookDocument;
-import com.library.management.config.SeedProperties;
-import com.library.management.user.model.Role;
-import com.library.management.user.model.UserDocument;
-import io.mongock.api.annotations.ChangeUnit;
-import io.mongock.api.annotations.Execution;
-import io.mongock.api.annotations.RollbackExecution;
+import java.time.Instant;
+import java.util.List;
+import java.util.Set;
+
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.time.Instant;
-import java.util.List;
-import java.util.Set;
+import com.library.management.book.model.BookDocument;
+import com.library.management.config.SeedProperties;
+import com.library.management.user.model.Role;
+import com.library.management.user.model.UserDocument;
+
+import io.mongock.api.annotations.ChangeUnit;
+import io.mongock.api.annotations.Execution;
+import io.mongock.api.annotations.RollbackExecution;
 
 @ChangeUnit(id = "v002-seed-admin-and-books", order = "002", author = "library-starter")
 public class V002SeedDataChangelog {
@@ -23,8 +25,7 @@ public class V002SeedDataChangelog {
     public void execution(
             MongoTemplate mongoTemplate,
             PasswordEncoder passwordEncoder,
-            SeedProperties seedProperties
-    ) {
+            SeedProperties seedProperties) {
         seedAdmin(mongoTemplate, passwordEncoder, seedProperties);
         seedBooks(mongoTemplate);
     }
@@ -35,15 +36,13 @@ public class V002SeedDataChangelog {
         mongoTemplate.remove(Query.query(Criteria.where("isbn").in(
                 "9780134685991",
                 "9780596009205",
-                "9781492078005"
-        )), BookDocument.class);
+                "9781492078005")), BookDocument.class);
     }
 
     private void seedAdmin(
             MongoTemplate mongoTemplate,
             PasswordEncoder passwordEncoder,
-            SeedProperties seedProperties
-    ) {
+            SeedProperties seedProperties) {
         Query existingAdmin = Query.query(Criteria.where("email").is(seedProperties.adminEmail().toLowerCase()));
         if (mongoTemplate.exists(existingAdmin, UserDocument.class)) {
             return;
@@ -68,8 +67,7 @@ public class V002SeedDataChangelog {
                 book("Head First Design Patterns", "Eric Freeman", "9780596009205",
                         "A brain-friendly guide to design patterns.", 2004, 3, 3),
                 book("Designing Data-Intensive Applications", "Martin Kleppmann", "9781492078005",
-                        "The big ideas behind reliable, scalable data systems.", 2017, 4, 4)
-        );
+                        "The big ideas behind reliable, scalable data systems.", 2017, 4, 4));
 
         for (BookDocument sample : samples) {
             Query byIsbn = Query.query(Criteria.where("isbn").is(sample.getIsbn()));
@@ -86,12 +84,12 @@ public class V002SeedDataChangelog {
             String description,
             int year,
             int totalCopies,
-            int availableCopies
-    ) {
+            int availableCopies) {
         Instant now = Instant.now();
         BookDocument document = new BookDocument();
         document.setTitle(title);
         document.setAuthorName(authorName);
+
         document.setIsbn(isbn);
         document.setDescription(description);
         document.setPublicationYear(year);
